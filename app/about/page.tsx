@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { publicUrl } from "@/lib/public-url";
 import { BrushLabel, Doodle, HandDrawnUnderline, RouteSketch } from "@/components/marks";
 import { education } from "@/data/education";
 import { profile } from "@/data/profile";
@@ -20,7 +21,7 @@ export default function About() {
         <h1>Code is only one<br />of the things<br /><HandDrawnUnderline>I make.</HandDrawnUnderline></h1>
         <p>{profile.about}</p>
       </div>
-      <figure className="portrait"><Image src="/portrait-placeholder.svg" alt="Illustrated silhouette standing in for Harshal’s portrait" width={360} height={460} unoptimized /><figcaption>Portrait placeholder</figcaption></figure>
+      <figure className="portrait"><Image src={publicUrl("/portrait-placeholder.svg")} alt="Illustrated silhouette standing in for Harshal’s portrait" width={360} height={460} unoptimized /><figcaption>Portrait placeholder</figcaption></figure>
       <div className="about-side"><p className="hand">{profile.location}</p><RouteSketch /><EducationTimeline /></div>
     </section>
     <section className="interests"><h2><HandDrawnUnderline red>Interests</HandDrawnUnderline></h2>

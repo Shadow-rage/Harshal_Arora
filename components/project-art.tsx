@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { publicUrl } from "@/lib/public-url";
 import type { ReactNode } from "react";
 import type { Project } from "@/data/projects";
 import { AnnotationArrow } from "./marks";
@@ -17,7 +18,7 @@ export function MobileMockup({ children }: { children: ReactNode }) {
 export function ProjectArt({ project, priority = false }: { project: Project; priority?: boolean }) {
   const { slug, screenshot } = project;
   if (screenshot) return <figure className="project-art real-project-art">
-    <Image src={screenshot.src} alt={screenshot.alt} width={screenshot.width} height={screenshot.height} sizes="(max-width: 650px) 94vw, 60vw" preload={priority} />
+    <Image src={publicUrl(screenshot.src)} alt={screenshot.alt} width={screenshot.width} height={screenshot.height} sizes="(max-width: 650px) 94vw, 60vw" preload={priority} />
     <figcaption>{project.name} interface</figcaption>
   </figure>;
 
@@ -26,7 +27,7 @@ export function ProjectArt({ project, priority = false }: { project: Project; pr
     <div className="paint" aria-hidden="true" />
     <BrowserMockup name="seatlock.dev">
       <div className="ticket-screen">
-        <Image src="/projects/seatlock/theatre.svg" alt="" fill unoptimized preload={priority} />
+        <Image src={publicUrl("/projects/seatlock/theatre.svg")} alt="" fill unoptimized preload={priority} />
         <div className="ticket-copy"><strong>SeatLock</strong><span className="ticket-nav" aria-hidden="true">Events &nbsp;&nbsp; My Bookings</span>
           <p>Book tickets<br />without the chaos.</p><span className="ticket-description">An event booking interface for finding and reserving a seat.</span>
           <span className="ticket-button">Book an Event</span>
@@ -38,23 +39,23 @@ export function ProjectArt({ project, priority = false }: { project: Project; pr
 
   if (slug === "in-my-muse") return <figure className="project-art muse-art">
     <div className="paint" aria-hidden="true" />
-    <Image className="muse-photo" src="/projects/in-my-muse/botanical.svg" width={560} height={380} alt="A monochrome botanical engraving" unoptimized />
+    <Image className="muse-photo" src={publicUrl("/projects/in-my-muse/botanical.svg")} width={560} height={380} alt="A monochrome botanical engraving" unoptimized />
     <div className="muse-screen"><BrowserMockup name="In My Muse">
-      <div className="muse-copy"><small>In My Muse</small><p>A creative<br />archive.</p><Image src="/projects/in-my-muse/botanical.svg" alt="" width={560} height={380} unoptimized /></div>
+      <div className="muse-copy"><small>In My Muse</small><p>A creative<br />archive.</p><Image src={publicUrl("/projects/in-my-muse/botanical.svg")} alt="" width={560} height={380} unoptimized /></div>
     </BrowserMockup></div>
     <span className="visual-note" aria-hidden="true">art × commerce × web <AnnotationArrow /></span>
     <figcaption>Illustrative storefront</figcaption>
   </figure>;
 
   if (slug === "sylva") return <figure className="project-art sylva-art">
-    <Image className="landscape" src="/projects/sylva/landscape.svg" width={720} height={380} alt="Layered blue mountains and a pine forest" unoptimized />
-    <MobileMockup><Image src="/projects/sylva/landscape.svg" alt="" fill unoptimized /><span>Sylva</span><strong>My ecosystem</strong><small>Habit tracker</small></MobileMockup>
+    <Image className="landscape" src={publicUrl("/projects/sylva/landscape.svg")} width={720} height={380} alt="Layered blue mountains and a pine forest" unoptimized />
+    <MobileMockup><Image src={publicUrl("/projects/sylva/landscape.svg")} alt="" fill unoptimized /><span>Sylva</span><strong>My ecosystem</strong><small>Habit tracker</small></MobileMockup>
     <span className="visual-note" aria-hidden="true">one habit at a time</span>
     <figcaption>Illustrative mobile screen</figcaption>
   </figure>;
 
   return <figure className="project-art kalaa-art">
-    <Image className="generative" src="/projects/kalaanova/study.svg" width={740} height={330} alt="Generative study of intersecting cobalt lines" unoptimized />
+    <Image className="generative" src={publicUrl("/projects/kalaanova/study.svg")} width={740} height={330} alt="Generative study of intersecting cobalt lines" unoptimized />
     <div className="auction-sheet"><small>KalaaNova / auction</small><p>Art in<br />motion.</p></div>
     <figcaption>Generative art study</figcaption>
   </figure>;

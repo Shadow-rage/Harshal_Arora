@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { publicUrl } from "@/lib/public-url";
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -9,7 +10,7 @@ import { notes } from "@/data/notes";
 import { ProjectRow } from "./project-list";
 
 function NoteArt({ art }: { art: string }) {
-  if (art === "sketch" || art === "landscape") return <Image src={art === "sketch" ? "/projects/kalaanova/study.svg" : "/projects/sylva/landscape.svg"} alt="" width={740} height={330} unoptimized />;
+  if (art === "sketch" || art === "landscape") return <Image src={publicUrl(art === "sketch" ? "/projects/kalaanova/study.svg" : "/projects/sylva/landscape.svg")} alt="" width={740} height={330} unoptimized />;
   if (art === "code") return <pre aria-hidden="true" className="archive-code">{"const pieces = layout.map(align);\nconst study = compose(pieces);\nrender(study);"}</pre>;
   if (art === "video") return <div aria-hidden="true" className="timeline-art"><span>0:00　　0:15　　0:30　　0:45</span><i/><i/><i/></div>;
   if (art === "game") return <svg className="archive-drawing" viewBox="0 0 240 66" aria-hidden="true"><path d="M0 63h240M15 55h32v-6h15v6h54v-9h35v10h27v-5h40v5M188 51V16h29l-8 7h-21M96 47V30h12v17m-15 3 8-7 11 9M45 27h24l9-9h23" /></svg>;

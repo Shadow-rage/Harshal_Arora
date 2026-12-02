@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import localFont from "next/font/local";
 import { Navigation, ContactFooter } from "@/components/navigation";
 import { profile } from "@/data/profile";
+import { publicUrl } from "@/lib/public-url";
 import "./globals.css";
 
 const sans = localFont({ src: "../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2", weight: "100 1000", variable: "--font-grotesk", display: "swap" });
@@ -15,7 +17,12 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable} ${hand.variable}`}><body>
+  const textures = {
+    "--paper-texture": `url("${publicUrl("/paper.svg")}")`,
+    "--paint-texture": `url("${publicUrl("/paint-grain.svg")}")`,
+  } as CSSProperties;
+
+  return <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable} ${hand.variable}`} style={textures}><body>
     <a className="skip-link" href="#main">Skip to content</a>
     <Navigation />
     <main className="wrap" id="main" tabIndex={-1}>{children}</main>

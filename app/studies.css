@@ -43,7 +43,7 @@
 .interface-band .paper-note h2 { font: 600 1.6rem/1 var(--hand); }
 .interface-band .paper-note p { font-size: 1.18rem; }
 .walkthrough { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 22px 12px; isolation: isolate; position: relative; }
-.walkthrough::before { content: ""; position: absolute; inset: 10px 0; z-index: -1; background: var(--blue) url('/paint-grain.svg'); clip-path: var(--torn); }
+.walkthrough::before { content: ""; position: absolute; inset: 10px 0; z-index: -1; background: var(--blue) var(--paint-texture); clip-path: var(--torn); }
 .walkthrough .browser { transform: rotate(-6deg); }
 .walkthrough .browser:nth-child(2) { z-index: 1; transform: translateY(-7px); }
 .walkthrough .browser:nth-child(3) { transform: rotate(6deg); }
@@ -84,7 +84,7 @@
 .notes-intro p { margin-top: 18px; max-width: 42ch; }
 .sketchbook { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr 1fr; transform: rotate(-8deg); gap: 2px; margin: 20px 7% 0 0; box-shadow: 3px 9px 12px #11100d50; }
 .sketchbook::before { inset: -12% -8%; transform: rotate(10deg); }
-.sketchbook > div { padding: 12% 9%; background: var(--tape) url('/paper.svg'); box-shadow: inset -6px 0 9px #11100d20; font: 500 clamp(.95rem,2vw,1.8rem)/1.15 var(--hand); }
+.sketchbook > div { padding: 12% 9%; background: var(--tape) var(--paper-texture); box-shadow: inset -6px 0 9px #11100d20; font: 500 clamp(.95rem,2vw,1.8rem)/1.15 var(--hand); }
 .sketchbook img { width: 100%; height: auto; mix-blend-mode: multiply; }
 .sketchbook ul { margin-top: 12px; padding: 0; list-style: "□  " inside; }
 .sketchbook li + li { margin-top: .35em; }

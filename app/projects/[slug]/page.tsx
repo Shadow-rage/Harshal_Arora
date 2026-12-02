@@ -5,6 +5,7 @@ import { ProjectArt } from "@/components/project-art";
 import { BrushLabel, HandDrawnUnderline } from "@/components/marks";
 import { ProjectMetadata, ProjectNavigation } from "@/components/project-list";
 import { SeatLockStudy } from "@/components/seatlock-study";
+import { ProjectDemo, ProjectLinks } from "@/components/project-demo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -27,10 +28,12 @@ export default async function ProjectPage({ params }: Props) {
         <h1><HandDrawnUnderline>{project.name}</HandDrawnUnderline></h1>
         <p className="case-tagline">{project.tagline}</p>
         {slug !== "seatlock" && <p>{project.description}</p>}
+        <ProjectLinks project={project} />
       </div>
       <ProjectArt project={project} priority={slug === "seatlock"} />
     </div>
     <ProjectMetadata project={project} showName />
+    <ProjectDemo project={project} />
     {slug === "seatlock" ? <SeatLockStudy sections={project.sections} /> :
       <div className="other-study">{project.sections.map(section => <section key={section.title}><h2>{section.title}</h2><p>{section.text}</p></section>)}</div>}
     <ProjectNavigation slug={slug} />

@@ -20,6 +20,8 @@ export function ProjectArt({ project, priority = false }: { project: Project; pr
     <Image src={screenshot.src} alt={screenshot.alt} width={screenshot.width} height={screenshot.height} sizes="(max-width: 650px) 94vw, 60vw" preload={priority} />
     <figcaption>{project.name} interface</figcaption>
   </figure>;
+
+  if (slug === "uconnect") return null;
   if (slug === "seatlock") return <figure className="project-art seat-art">
     <div className="paint" aria-hidden="true" />
     <BrowserMockup name="seatlock.dev">

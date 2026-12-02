@@ -3,6 +3,14 @@
 .case-in-my-muse h1,.case-kalaanova h1 { font-size: clamp(3.3rem,6.85vw,6rem); }
 .case-tagline { font: italic 550 clamp(2rem,4.9vw,4.8rem)/.9 var(--serif); margin-top: 22px; max-width: 15ch; }
 .case-tagline + p { margin-top: 1rem; max-width: 42ch; }
+.project-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; list-style: none; padding: 0; margin-top: 1rem; }
+.project-links a { min-height: 44px; align-content: center; }
+.project-demo { padding-block: 28px; border-bottom: 1px solid var(--light-rule); }
+.project-demo h2 { font: italic 640 clamp(2rem,3.5vw,3.5rem)/1 var(--serif); }
+.project-demo p { margin: .65rem 0 1rem; }
+.project-demo p a { color: var(--blue); text-decoration: underline; }
+.project-demo iframe { display: block; width: 100%; height: clamp(480px, 75svh, 780px); border: 1px solid var(--rule); background: var(--white); }
+.case-uconnect .case-hero { grid-template-columns: minmax(0, 1fr); }
 .metadata-wide { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 12px 25px; margin: 0; padding: 20px 0; border-block: 1px solid var(--rule); }
 .metadata-wide > div + div { border-left: 1px solid var(--rule); padding-left: 1.1rem; }
 .seat-study h2,.other-study h2,.about-side h2,.interests h2,.experiment-archive > h2 { font: italic 640 clamp(2rem,3.5vw,3.5rem)/.99 var(--serif); letter-spacing: -.04em; }

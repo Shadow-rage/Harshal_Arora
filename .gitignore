@@ -1,0 +1,14 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.review/
+.env*
+
+# Local design references and source résumé
+/Developer_Portfolio_Design_Reference*.pdf
+/Developer sketchbook*.png
+/Editorial developer portfolio*.png
+/SeatLock case study*.png
+/Selected work, built, broken, learned*.png
+/Harshal_Resume.pdf
